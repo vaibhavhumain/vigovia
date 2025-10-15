@@ -12,6 +12,7 @@ const ItineraryForm = ({ onGenerate }) => {
       return saved
         ? JSON.parse(saved)
         : {
+            user: { name: "", email: "", phone: "" },
             title: "",
             departureFrom: "",
             departureDate: "",
@@ -30,6 +31,7 @@ const ItineraryForm = ({ onGenerate }) => {
     } catch (err) {
       console.error("Error loading localStorage data:", err);
       return {
+        user: { name: "", email: "", phone: "" },
         title: "",
         departureFrom: "",
         departureDate: "",
@@ -184,7 +186,9 @@ const ItineraryForm = ({ onGenerate }) => {
   return (
     <div className="bg-white shadow-xl rounded-2xl p-8 max-w-6xl mx-auto mt-10 border border-gray-100">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-3xl font-semibold text-[#4B3AE2]">Itinerary Builder</h2>
+        <h2 className="text-3xl font-semibold text-[#4B3AE2]">
+          Itinerary Builder
+        </h2>
         <button
           onClick={clearForm}
           className="text-sm text-red-500 underline hover:text-red-600"
@@ -193,38 +197,119 @@ const ItineraryForm = ({ onGenerate }) => {
         </button>
       </div>
 
+      {/* ===== User Details ===== */}
+      <div className={section}>
+        <h3 className="font-semibold text-[#4B3AE2] mb-3">User Details</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <input
+            className={input}
+            placeholder="User Name"
+            value={trip.user.name}
+            onChange={(e) => setField("user.name", e.target.value)}
+          />
+          <input
+            className={input}
+            type="email"
+            placeholder="Email (optional)"
+            value={trip.user.email}
+            onChange={(e) => setField("user.email", e.target.value)}
+          />
+          <input
+            className={input}
+            type="tel"
+            placeholder="Phone (optional)"
+            value={trip.user.phone}
+            onChange={(e) => setField("user.phone", e.target.value)}
+          />
+        </div>
+      </div>
+
       {/* ===== Tour Overview ===== */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-        <input className={input} placeholder="Trip Title"
-               value={trip.title} onChange={(e)=>setField("title", e.target.value)} />
-        <input className={input} placeholder="Departure From"
-               value={trip.departureFrom} onChange={(e)=>setField("departureFrom", e.target.value)} />
-        <input className={input} type="date" placeholder="Departure Date"
-               value={trip.departureDate} onChange={(e)=>setField("departureDate", e.target.value)} />
-        <input className={input} type="date" placeholder="Arrival Date"
-               value={trip.arrivalDate} onChange={(e)=>setField("arrivalDate", e.target.value)} />
-        <input className={input} placeholder="Destination"
-               value={trip.destination} onChange={(e)=>setField("destination", e.target.value)} />
-        <input className={input} type="number" placeholder="No. of Travellers"
-               value={trip.travelers} onChange={(e)=>setField("travelers", e.target.value)} />
-        <input className={input} placeholder="Total Duration (e.g., 5D/4N)"
-               value={trip.duration} onChange={(e)=>setField("duration", e.target.value)} />
+        <input
+          className={input}
+          placeholder="Trip Title"
+          value={trip.title}
+          onChange={(e) => setField("title", e.target.value)}
+        />
+        <input
+          className={input}
+          placeholder="Departure From"
+          value={trip.departureFrom}
+          onChange={(e) => setField("departureFrom", e.target.value)}
+        />
+        <input
+          className={input}
+          type="date"
+          placeholder="Departure Date"
+          value={trip.departureDate}
+          onChange={(e) => setField("departureDate", e.target.value)}
+        />
+        <input
+          className={input}
+          type="date"
+          placeholder="Arrival Date"
+          value={trip.arrivalDate}
+          onChange={(e) => setField("arrivalDate", e.target.value)}
+        />
+        <input
+          className={input}
+          placeholder="Destination"
+          value={trip.destination}
+          onChange={(e) => setField("destination", e.target.value)}
+        />
+        <input
+          className={input}
+          type="number"
+          placeholder="No. of Travellers"
+          value={trip.travelers}
+          onChange={(e) => setField("travelers", e.target.value)}
+        />
+        <input
+          className={input}
+          placeholder="Total Duration (e.g., 5D/4N)"
+          value={trip.duration}
+          onChange={(e) => setField("duration", e.target.value)}
+        />
       </div>
 
       {/* ===== Hotel Details ===== */}
       <div className={section}>
         <h3 className="font-semibold text-[#4B3AE2] mb-3">Hotel Details</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <input className={input} placeholder="Hotel Name"
-                 value={trip.hotel.name} onChange={(e)=>setField("hotel.name", e.target.value)} />
-          <input className={input} placeholder="City"
-                 value={trip.hotel.city} onChange={(e)=>setField("hotel.city", e.target.value)} />
-          <input className={input} type="number" placeholder="No. of Nights"
-                 value={trip.hotel.nights} onChange={(e)=>setField("hotel.nights", e.target.value)} />
-          <input className={input} type="date" placeholder="Check-in"
-                 value={trip.hotel.checkIn} onChange={(e)=>handleHotelDateChange("checkIn", e.target.value)} />
-          <input className={input} type="date" placeholder="Check-out"
-                 value={trip.hotel.checkOut} onChange={(e)=>handleHotelDateChange("checkOut", e.target.value)} />
+          <input
+            className={input}
+            placeholder="Hotel Name"
+            value={trip.hotel.name}
+            onChange={(e) => setField("hotel.name", e.target.value)}
+          />
+          <input
+            className={input}
+            placeholder="City"
+            value={trip.hotel.city}
+            onChange={(e) => setField("hotel.city", e.target.value)}
+          />
+          <input
+            className={input}
+            type="number"
+            placeholder="No. of Nights"
+            value={trip.hotel.nights}
+            onChange={(e) => setField("hotel.nights", e.target.value)}
+          />
+          <input
+            className={input}
+            type="date"
+            placeholder="Check-in"
+            value={trip.hotel.checkIn}
+            onChange={(e) => handleHotelDateChange("checkIn", e.target.value)}
+          />
+          <input
+            className={input}
+            type="date"
+            placeholder="Check-out"
+            value={trip.hotel.checkOut}
+            onChange={(e) => handleHotelDateChange("checkOut", e.target.value)}
+          />
         </div>
       </div>
 
@@ -453,7 +538,9 @@ const ItineraryForm = ({ onGenerate }) => {
               type="number"
               placeholder="Amount"
               value={p.amount}
-              onChange={(e) => updateInstallment(index, "amount", e.target.value)}
+              onChange={(e) =>
+                updateInstallment(index, "amount", e.target.value)
+              }
             />
             <div className="flex gap-2">
               <input
