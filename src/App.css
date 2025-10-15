@@ -1,0 +1,29 @@
+/* General layout */
+.container {
+  @apply max-w-5xl mx-auto px-4;
+}
+
+/* Itinerary cards */
+.itinerary-card {
+  @apply bg-white shadow-md rounded-2xl border border-gray-100 overflow-hidden transition-transform duration-200 hover:scale-[1.01];
+}
+
+/* Titles */
+h1, h2, h3, h4 {
+  @apply font-semibold text-gray-900;
+}
+
+/* Section headers */
+.section-header {
+  @apply text-xl font-semibold text-[#4B3AE2] mb-4;
+}
+
+/* PDF shadow look */
+#pdf-content {
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Gradient background for buttons */
+.btn-gradient {
+  @apply bg-gradient-to-r from-[#4D8CFD] to-[#7B61FF] text-white px-6 py-3 rounded-lg font-medium shadow-lg hover:opacity-90;
+}

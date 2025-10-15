@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+/* Global base styling */
+body {
+  @apply bg-gray-100 font-[Poppins] text-gray-800;
+}
+
+/* Input fields */
+input,
+textarea {
+  @apply border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-purple-500 focus:outline-none transition-all duration-200;
+}
+
+/* Buttons */
+button {
+  @apply rounded-lg transition-all duration-200 font-medium;
+}
+
+/* Scrollbar styling (optional but elegant) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4D8CFD, #7B61FF);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
